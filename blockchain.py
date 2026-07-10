@@ -1,7 +1,6 @@
 from block import Block
 import hashlib
 
-
 class Blockchain:
     target = "0000ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
 
