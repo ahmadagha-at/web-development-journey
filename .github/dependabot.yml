@@ -1,0 +1,14 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /03-fullstack-projects/maison-de-parfum/backend
+    schedule:
+      interval: weekly
+  - package-ecosystem: npm
+    directory: /03-fullstack-projects/maison-de-parfum/frontend
+    schedule:
+      interval: weekly
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
