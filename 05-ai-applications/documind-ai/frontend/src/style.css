@@ -1,0 +1,124 @@
+* { box-sizing: border-box }
+body { margin: 0; font: 15px/1.55 'Manrope Variable', sans-serif }
+button, textarea { font: inherit; color: inherit; border: 0; background: none }
+button, a { cursor: pointer; transition: background .16s, color .16s }
+button { padding: 0; display: inline-flex; gap: 9px; align-items: center; justify-content: center; font-weight: 700 }
+button:disabled { cursor: default; opacity: .48 }
+a { color: inherit; text-decoration: none }
+:focus-visible { outline: 3px solid #29bb9d; outline-offset: 3px }
+svg { flex-shrink: 0 }
+svg[width="24"] { width: 19px; height: 19px }
+h1,h2,h3,p { margin: 0 }
+small { display: block; font-size: 12px; font-weight: 500; color: var(--muted) }
+.workspace {
+  --bg: #f7fafb; --surface: #fff; --text: #152732; --muted: #64747e;
+  --line: #dce5e7; --accent: #057263; --wash: #def4ef; --warn: #994126;
+  display: flex; height: 100dvh; color: var(--text); background: var(--bg);
+}
+.dark {
+  color-scheme: dark; --bg: #12202a; --surface: #1b2b36; --text: #f0f8fa;
+  --line: #30424d; --muted: #afbec6; --accent: #67dfc4; --wash: #1d423f; --warn: #ffbfa2;
+}
+aside {
+  --muted: #a4b7c1; display: flex; flex-direction: column; width: clamp(275px, 22vw, 350px);
+  flex-shrink: 0; background: #101f29; color: #eff8fa; padding: 26px 21px 23px;
+  border-right: 1px solid #ffffff0f;
+}
+.dark aside { background: #0c171f }
+.brand, .label, .file, .file a, .privacy, header, .author, form, footer small,
+.sources span, [role=status], [role=alert], .notice { display: flex; align-items: center; gap: 10px }
+.brand { font-size: 22px; font-weight: 800; letter-spacing: -.9px; margin: 0 4px 34px }
+.brand span { color: #65dec3; margin-left: -5px }
+.add, .primary { padding: 13px 20px; font-size: 14px; border-radius: 12px }
+.add { background: #63e2c4; color: #102a2a }
+.add:hover:enabled { background: #88f2d9 }
+.label { margin: 34px 3px 14px; font-weight: 700; font-size: 14px }
+.label span { margin-left: auto; font-size: 12px; color: #ccdae1; background: #ffffff12; padding: 2px 9px; border-radius: 7px }
+.files { overflow: auto; flex: 1; padding: 2px; margin: -2px }
+.empty { border: 1px dashed #48616c; width: 100%; padding: 25px 0; border-radius: 13px; flex-direction: column; color: #d0dce2; font-size: 13px; gap: 3px }
+.empty svg { color: #83aaaf; margin-bottom: 8px }
+.file { padding: 10px 4px 10px 10px; font-size: 13px; border-radius: 10px; font-weight: 700 }
+.file:hover, .empty:hover:enabled, aside .icon:hover:enabled { background: #ffffff0e }
+.file a { min-width: 0; flex: 1 }
+.file a:hover, .file a svg { color: #79dfc8 }
+.file span { text-overflow: ellipsis; white-space: nowrap; overflow: hidden }
+.file small { margin-top: 3px }
+.file .icon { color: var(--muted); width: 30px }
+.file .icon svg { width: 16px }
+.privacy { color: #daeaef; font-size: 13px; font-weight: 650; border-top: 1px solid #ffffff1a; padding-top: 21px; align-items: start; margin-top: 16px }
+.privacy small { margin-top: 5px; line-height: 1.7 }
+main { min-width: 0; flex: 1; display: flex; flex-direction: column }
+header { padding: 0 32px; height: 78px; flex-shrink: 0; border-bottom: 1px solid var(--line); background: var(--surface) }
+header > svg { color: var(--accent) }
+h1 { font-size: 17px; letter-spacing: -.4px; margin-right: auto }
+.icon, .send { flex-shrink: 0; width: 38px; height: 38px; border-radius: 10px }
+.icon:hover:enabled { background: var(--wash) }
+.clear { width: auto; padding: 0 12px; font-size: 13px; color: var(--muted) }
+.theme { border: 1px solid var(--line) }
+.scroll { overflow: auto; min-height: 0; display: flex; flex: 1; flex-direction: column }
+.welcome { display: flex; flex-direction: column; align-items: center; text-align: center; margin: auto; padding: 24px; width: 100% }
+.welcome img { width: clamp(170px, 34vh, 295px); margin-bottom: 14px; max-width: 90%; filter: drop-shadow(0 10px 20px #169e8215) }
+h2 { font-size: clamp(30px, 3.2vw, 46px); letter-spacing: -.052em; line-height: 1.2; font-weight: 800 }
+.welcome p { max-width: 450px; color: var(--muted); margin: 14px auto 27px; font-size: 16px; line-height: 1.7 }
+.primary, .send { background: #087b69; color: white; box-shadow: 0 5px 15px #09827223 }
+.primary:hover:enabled, .send:hover:enabled { background: #056155 }
+.suggestions { display: grid; width: min(440px,100%); gap: 8px }
+.suggestions button { background: var(--surface); padding: 12px 15px; border: 1px solid var(--line); border-radius: 12px; text-align: left; font-size: 14px; justify-content: start }
+.suggestions button:hover { border-color: var(--accent) }
+.suggestions svg { color: var(--accent); width: 16px }
+.suggestions svg:last-child { margin-left: auto; color: var(--muted) }
+footer, .conversation { margin-inline: auto; width: min(800px, 90%) }
+footer { padding: 10px 0 24px }
+form { border: 1px solid var(--line); background: var(--surface); border-radius: 19px; padding: 13px; box-shadow: 0 5px 24px #172e3c0d; align-items: end }
+form:focus-within { border-color: var(--accent) }
+form .icon { background: var(--bg); border: 1px solid var(--line) }
+textarea { min-width: 0; flex: 1; resize: none; outline: none!important; padding: 7px 4px; field-sizing: content; min-height: 38px; max-height: 155px }
+textarea::placeholder { color: var(--muted) }
+footer small { margin-top: 14px; justify-content: center; gap: 7px; text-align: center }
+footer small svg { width: 15px!important }
+.conversation { padding-top: 36px }
+article { margin-bottom: 34px; overflow-wrap: anywhere }
+.question { margin-left: auto; max-width: 84%; width: fit-content; padding: 13px 20px; border-radius: 19px 19px 4px 19px; background: var(--wash); font-weight: 600; white-space: pre-wrap; overflow-wrap: anywhere }
+.author { font-weight: 800; margin: 22px 0 9px; font-size: 14px }
+time, .author button { color: var(--muted); font-weight: 500; font-size: 12px }
+.author button { margin-left: auto }
+.answer { white-space: pre-wrap; line-height: 1.8; font-size: 16px }
+.sources { display: grid; gap: 8px; margin-top: 18px; font-size: 13px; color: var(--muted) }
+.sources a { border-radius: 12px; background: var(--surface); border: 1px solid var(--line); padding: 12px 15px; min-width: 0 }
+.sources a:hover { border-color: var(--accent) }
+.sources span { color: var(--accent); font-weight: 750 }
+.sources span svg:last-child { margin-left: auto; width: 16px }
+q { display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; margin-top: 6px }
+[role=status], [role=alert], .notice { color: var(--muted); margin-bottom: 12px; font-size: 13px; overflow-wrap: anywhere }
+[role=alert] { color: var(--warn) }
+.retry { margin-left: auto; text-decoration: underline }
+.spin { animation: spin 1s linear infinite }
+@keyframes spin { to { transform: rotate(360deg) } }
+dialog { background: var(--surface); color: var(--text); border: 1px solid var(--line); border-radius: 18px; padding: 25px; width: min(410px,90%); overflow-wrap: anywhere }
+dialog p { color: var(--muted); margin: 12px 0 24px }
+dialog div { display: flex; gap: 22px; justify-content: end }
+.danger { background: #b3323b; color: white; padding: 10px 17px; border-radius: 10px }
+dialog::backdrop, .overlay { background: #06182188 }
+.mobile, .overlay { display: none }
+.drop { position: fixed; inset: 12px; display: grid; align-content: center; justify-items: center; font-size: 24px; font-weight: 800; background: var(--wash); color: var(--accent); border: 2px dashed; z-index: 4; border-radius: 22px }
+.drop svg { width: 50px; height: 50px; pointer-events: none }
+@media (max-width: 760px) {
+  .mobile { display: flex }
+  .overlay { display: block; position: fixed; inset: 0; z-index: 2 }
+  aside { display: none }
+  aside.open { display: flex; position: fixed; inset: 0 auto 0 0; width: min(340px,91vw); z-index: 3 }
+  .brand button { margin-left: auto }
+  .desktop, .clear span { display: none }
+  .clear { padding: 0 7px }
+  header { height: 62px; padding: 0 13px; gap: 5px }
+  h1 { font-size: 16px }
+  .welcome { padding: 18px }
+  .welcome img { width: min(230px,30vh) }
+  .welcome p { font-size: 14px; margin-bottom: 20px }
+  footer { padding-bottom: max(14px, env(safe-area-inset-bottom)) }
+  footer small { font-size: 10px; margin-top: 10px }
+  form { padding: 8px; gap: 6px }
+  textarea { font-size: 16px }
+  textarea::placeholder { font-size: 13px }
+  [role=alert] { flex-wrap: wrap }
+}
