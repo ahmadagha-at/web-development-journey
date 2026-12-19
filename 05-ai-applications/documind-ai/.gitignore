@@ -1,0 +1,17 @@
+.env
+.env.*
+!.env.example
+data/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.coverage
+node_modules/
+dist/
+*.log
+.vscode/
+.idea/
+.DS_Store
+playwright-report/
+test-results/
