@@ -69,3 +69,22 @@ def test_chunk_overlap():
     parts = list(rag.chunks(" ".join(str(i) for i in range(120))))
     assert parts[0].split()[-16:] == parts[1].split()[:16]
     assert parts[-1].endswith("119")
+
+
+def test_shorter_replacement_removes_stale_pages(engine):
+    engine.index("b", "haus.pdf", ["Mietbeginn ist im Februar."])
+    rows = engine.retrieve("Miete")
+    assert [row["page"] for row in rows] == [1]
+    assert FACT not in rows[0]["excerpt"]
+
+
+def test_multiple_documents_survive_overlapping_matches(engine, monkeypatch):
+    def results(**kwargs):
+        return {
+            "documents": [[str(i) for i in range(10)]],
+            "metadatas": [[{"document_id": uid} for uid in ["a"] * 8 + ["b", "c"]]],
+            "distances": [[0.1] * 10],
+        }
+
+    monkeypatch.setattr(engine.collection, "query", results)
+    assert [row["document_id"] for row in engine.retrieve("Miete")] == ["a"] * 4 + ["b", "c"]

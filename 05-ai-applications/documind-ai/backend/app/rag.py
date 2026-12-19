@@ -48,6 +48,8 @@ class Rag:
             for number, page in enumerate(pages, 1)
             for text in chunks(page)
         ]
+        # A shorter replacement must not leave the old document's tail searchable.
+        self.delete(document_id)
         for offset in range(0, len(records), 64):
             batch = records[offset:offset + 64]
             texts = [text for text, _ in batch]
@@ -66,16 +68,32 @@ class Rag:
         if not count:
             return []
         rows = self.collection.query(
-            query_embeddings=self.embed([question]), n_results=min(count, 6),
+            query_embeddings=self.embed([question]), n_results=min(count, 18),
             include=["documents", "metadatas", "distances"],
         )
-        return [
+        ranked = [
             {**meta, "excerpt": text}
             for text, meta, distance in zip(
                 rows["documents"][0], rows["metadatas"][0], rows["distances"][0]
             )
             if 1 - distance >= MIN_SIMILARITY
         ]
+        # Keep the strongest matches. Reserve two places for additional PDFs
+        # when several overlapping chunks would otherwise hide another source.
+        selected = ranked[:4]
+        seen = {row["document_id"] for row in selected}
+        for row in ranked[4:]:
+            if row["document_id"] not in seen:
+                selected.append(row)
+                seen.add(row["document_id"])
+                if len(selected) == 6:
+                    return selected
+        for row in ranked[4:]:
+            if row not in selected:
+                selected.append(row)
+                if len(selected) == 6:
+                    break
+        return selected
 
     def ask(self, question: str) -> tuple[str, list[dict]]:
         candidates = self.retrieve(question)
