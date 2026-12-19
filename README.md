@@ -10,6 +10,7 @@ I started with state in a React component, then connected a dashboard to an API 
 | [GitHub Dashboard](02-api-integration/github-dashboard/) | Explore GitHub profiles and repositories through a React interface. |
 | [Maison de Parfum](03-fullstack-projects/maison-de-parfum/) | Follow an order from a React storefront to Spring Boot, PostgreSQL and Stripe. [Live demo](https://maison-de-parfum-three.vercel.app/) |
 | [Blockchain API](04-backend-apis/blockchain/) | Build and validate a small chain of blocks through a Python FastAPI service. |
+| [DocuMind AI](05-ai-applications/documind-ai/) | Ask questions about PDFs with React, FastAPI, local semantic search and page-level citations. |
 
 ## Getting started
 
@@ -23,6 +24,8 @@ npm run dev
 ```
 
 Maison de Parfum has separate frontend and backend services. The Blockchain API runs independently with Python.
+
+DocuMind AI runs with Docker Compose. See its [setup guide](05-ai-applications/documind-ai/#quick-start) for the local embedding model and Groq Free configuration.
 
 ## More projects
 
