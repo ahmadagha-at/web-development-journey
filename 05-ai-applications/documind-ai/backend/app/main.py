@@ -9,6 +9,7 @@ from pydantic import BaseModel, Field
 
 from .documents import parse
 from .rag import Rag
+from .schemas import Document, Health, Turn
 from .storage import Store
 
 
@@ -30,15 +31,15 @@ def create_app(data_dir: Path, rag=None):
     app = FastAPI(title="DocuMind AI", lifespan=lifespan, docs_url="/api/docs",
                   openapi_url="/api/openapi.json", redoc_url=None)
 
-    @app.get("/api/health")
+    @app.get("/api/health", response_model=Health)
     def health():
         return {"status": "ok", "configured": bool(os.getenv("GROQ_API_KEY", "").strip())}
 
-    @app.get("/api/documents")
+    @app.get("/api/documents", response_model=list[Document])
     def documents():
         return store.documents()
 
-    @app.post("/api/documents", status_code=201)
+    @app.post("/api/documents", status_code=201, response_model=list[Document])
     def upload(files: list[UploadFile]):
         # PyMuPDF and embedded Chroma share a single writer in this local service.
         with lock:
@@ -65,11 +66,11 @@ def create_app(data_dir: Path, rag=None):
             if not store.delete(uid):
                 raise HTTPException(404, "Dokument nicht gefunden.")
 
-    @app.get("/api/chat")
+    @app.get("/api/chat", response_model=list[Turn])
     def history():
         return store.chat()
 
-    @app.post("/api/chat")
+    @app.post("/api/chat", response_model=Turn)
     def chat(body: Question):
         question = body.question.strip()
         if not question:
