@@ -34,7 +34,33 @@ aside {
 .add:hover:enabled { background: #88f2d9 }
 .label { margin: 34px 3px 14px; font-weight: 700; font-size: 14px }
 .label span { margin-left: auto; font-size: 12px; color: #ccdae1; background: #ffffff12; padding: 2px 9px; border-radius: 7px }
+.filter {
+  display: flex; align-items: center; gap: 8px; flex-shrink: 0;
+  margin-bottom: 12px; padding: 0 5px 0 11px;
+  background: #ffffff0d; border: 1px solid #ffffff1a; border-radius: 10px;
+  transition: border-color .16s, background .16s, box-shadow .16s;
+}
+.filter:focus-within { border-color: #63e2c4; background: #ffffff14; box-shadow: 0 0 0 2px #29bb9d44 }
+.filter svg { width: 15px; height: 15px; color: var(--muted) }
+.filter input {
+  font: inherit; font-size: 13px; color: inherit; background: none; border: 0;
+  min-width: 0; flex: 1; height: 36px; outline: none!important;
+}
+.filter input::placeholder { color: var(--muted) }
+.filter input::-webkit-search-cancel-button { display: none }
+.filter .icon { width: 28px; height: 28px; border-radius: 7px; color: var(--muted) }
+.filter .icon:hover:enabled { color: #eff8fa; background: #ffffff14 }
 .files { overflow: auto; flex: 1; padding: 2px; margin: -2px }
+.no-match {
+  display: flex; flex-direction: column; align-items: center; text-align: center;
+  gap: 10px; padding: 24px 12px; color: var(--muted); font-size: 13px;
+  border: 1px dashed #3b535e; border-radius: 12px; overflow-wrap: anywhere;
+}
+.no-match button {
+  color: #63e2c4; font-size: 13px; padding: 6px 12px; border-radius: 8px;
+  background: #ffffff0d;
+}
+.no-match button:hover { background: #ffffff18 }
 .empty { border: 1px dashed #48616c; width: 100%; padding: 25px 0; border-radius: 13px; flex-direction: column; color: #d0dce2; font-size: 13px; gap: 3px }
 .empty svg { color: #83aaaf; margin-bottom: 8px }
 .file { padding: 10px 4px 10px 10px; font-size: 13px; border-radius: 10px; font-weight: 700 }
@@ -100,7 +126,7 @@ dialog div { display: flex; gap: 22px; justify-content: end }
 .danger { background: #b3323b; color: white; padding: 10px 17px; border-radius: 10px }
 dialog::backdrop, .overlay { background: #06182188 }
 .mobile, .overlay { display: none }
-.drop { position: fixed; inset: 12px; display: grid; align-content: center; justify-items: center; font-size: 24px; font-weight: 800; background: var(--wash); color: var(--accent); border: 2px dashed; z-index: 4; border-radius: 22px }
+.drop { position: fixed; inset: 12px; display: grid; align-content: center; justify-items: center; font-size: 24px; font-weight: 800; background: var(--wash); color: var(--accent); border: 2px dashed; z-index: 4; border-radius: 22px; pointer-events: none }
 .drop svg { width: 50px; height: 50px; pointer-events: none }
 @media (max-width: 760px) {
   .mobile { display: flex }
