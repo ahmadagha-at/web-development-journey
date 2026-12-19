@@ -5,6 +5,8 @@ from threading import RLock
 from urllib.parse import quote
 
 from fastapi import FastAPI, HTTPException, Response, UploadFile
+from fastapi.exceptions import RequestValidationError
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 
 from .documents import parse
@@ -30,6 +32,12 @@ def create_app(data_dir: Path, rag=None):
 
     app = FastAPI(title="DocuMind AI", lifespan=lifespan, docs_url="/api/docs",
                   openapi_url="/api/openapi.json", redoc_url=None)
+
+    @app.exception_handler(RequestValidationError)
+    async def invalid_input(request, exc):
+        message = ("Bitte stelle eine Frage mit 1 bis 1.000 Zeichen."
+                   if request.url.path == "/api/chat" else "Bitte wähle mindestens eine PDF.")
+        return JSONResponse(status_code=422, content={"detail": message})
 
     @app.get("/api/health", response_model=Health)
     def health():

@@ -79,6 +79,10 @@ def test_validation_and_provider_failure(tmp_path, monkeypatch):
     index = Index()
     with TestClient(create_app(tmp_path, index)) as client:
         assert not client.get("/api/health").json()["configured"]
+        for path, data in [("chat", {}), ("chat", {"question": "x" * 1001}), ("documents", {})]:
+            invalid = client.post("/api/" + path, json=data)
+            assert invalid.status_code == 422
+            assert isinstance(invalid.json()["detail"], str)
         assert client.post("/api/chat", json={"question": "  "}).status_code == 422
         assert client.post("/api/documents", files=[pdf("x.pdf", "A")] * 11).status_code == 413
 
